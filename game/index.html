@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlens — The Cartographer's Doubles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="lens a"></span><span class="lens b"></span></div>
+      <div>
+        <h1>TWINLENS</h1>
+        <p id="tagline">The Cartographer's Doubles</p>
+      </div>
+    </div>
+    <div id="scene-meta">
+      <div id="scene-name">Harbor Dawn</div>
+      <div id="scene-sub">Campaign · Scene 1 of 12</div>
+    </div>
+    <div id="remain-box" title="Differences still hiding">
+      <div id="remain-num">10</div>
+      <div id="remain-label">still hiding</div>
+    </div>
+    <div id="stats">
+      <div class="stat"><span class="k">Score</span><span class="v" id="st-score">0</span></div>
+      <div class="stat"><span class="k">Streak</span><span class="v" id="st-streak">×1</span></div>
+      <div class="stat"><span class="k">Time</span><span class="v" id="st-time">0:00</span></div>
+      <div class="stat"><span class="k">Hints</span><span class="v" id="st-hints">●●●</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag original">ORIGINAL</span><span class="panel-note">the cartographer's plate</span></figcaption>
+      <div class="panel-frame">
+        <canvas id="panel-left" width="588" height="441"></canvas>
+        <canvas id="marks-left" width="588" height="441"></canvas>
+      </div>
+    </figure>
+    <div id="divider" aria-hidden="true">
+      <div class="div-line"></div>
+      <div id="found-pips"></div>
+      <div class="div-line"></div>
+    </div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag double">THE DOUBLE</span><span class="panel-note">click every difference</span></figcaption>
+      <div class="panel-frame">
+        <canvas id="panel-right" width="588" height="441"></canvas>
+        <canvas id="marks-right" width="588" height="441"></canvas>
+        <canvas id="lens" width="180" height="180" hidden></canvas>
+      </div>
+    </figure>
+    <canvas id="confetti" width="1280" height="720"></canvas>
+    <div id="toast" hidden></div>
+    <div id="penalty-flash" hidden></div>
+  </main>
+
+  <footer id="controls">
+    <button id="btn-hint" class="ctl primary">Hint <kbd>H</kbd></button>
+    <button id="btn-lens" class="ctl">Magnifier <kbd>M</kbd></button>
+    <button id="btn-pause" class="ctl">Pause <kbd>P</kbd></button>
+    <button id="btn-restart" class="ctl">Restart <kbd>R</kbd></button>
+    <button id="btn-music" class="ctl">Music: off</button>
+    <button id="btn-sound" class="ctl">Sound: on</button>
+    <div id="message" role="status">Find every difference between the plate and its double.</div>
+    <button id="btn-menu" class="ctl">Atlas <kbd>Esc</kbd></button>
+  </footer>
+
+  <section id="screen-title" class="screen">
+    <div class="card wide">
+      <div id="title-lenses" aria-hidden="true"><span class="lens a big"></span><span class="lens b big"></span></div>
+      <h2>TWINLENS</h2>
+      <p class="subtitle">The Cartographer's Doubles</p>
+      <p class="lede">Twelve hand-drawn plates from a travelling mapmaker's atlas — and twelve
+      sly doubles. Each pair hides <strong id="lede-count">120 differences</strong>: vanished
+      gulls, repainted doors, moons that moved. Spot them all.</p>
+      <div id="mode-row">
+        <button class="mode" data-mode="campaign"><span class="mode-name">Campaign</span><span class="mode-desc">12 plates in order, stars &amp; unlocks</span></button>
+        <button class="mode" data-mode="timed"><span class="mode-name">Timed</span><span class="mode-desc">Beat the clock, wrong clicks cost 5s</span></button>
+        <button class="mode" data-mode="zen"><span class="mode-name">Zen</span><span class="mode-desc">No timer, no penalty, just looking</span></button>
+        <button class="mode" data-mode="daily"><span class="mode-name">Daily Double</span><span class="mode-desc" id="daily-desc">One seeded plate for today</span></button>
+      </div>
+      <div id="title-foot">
+        <button id="btn-how" class="ctl">How to play</button>
+        <button id="btn-ach" class="ctl">Achievements <span id="ach-count"></span></button>
+        <span id="title-progress"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-levels" class="screen" hidden>
+    <div class="card wide">
+      <h2 id="levels-title">The Atlas</h2>
+      <p class="subtitle" id="levels-sub">Choose a plate</p>
+      <div id="level-grid"></div>
+      <button class="ctl back" data-back>← Back</button>
+    </div>
+  </section>
+
+  <section id="screen-how" class="screen" hidden>
+    <div class="card">
+      <h2>How to play</h2>
+      <ul class="how-list">
+        <li>Two near-identical plates sit side by side. Click a difference on <em>either</em> plate to ring it on both.</li>
+        <li>Differences hide as things <strong>missing, added, repainted, resized, moved</strong> or <strong>re-patterned</strong>.</li>
+        <li>Chain finds quickly to raise your <strong>streak multiplier</strong>. A wrong click breaks the streak — and in Timed mode costs 5 seconds.</li>
+        <li>You carry <strong>3 hints</strong> per plate. A hint pulses around one hiding difference.</li>
+        <li>Keyboard: <kbd>←↑↓→</kbd> move the reticle, <kbd>Enter</kbd> mark, <kbd>H</kbd> hint, <kbd>M</kbd> magnifier, <kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>Esc</kbd> atlas.</li>
+        <li>Earn up to <strong>3 stars</strong> per plate for speed, accuracy and unused hints. Progress is saved on this device.</li>
+      </ul>
+      <button class="ctl back" data-back>← Back</button>
+    </div>
+  </section>
+
+  <section id="screen-ach" class="screen" hidden>
+    <div class="card wide">
+      <h2>Achievements</h2>
+      <p class="subtitle" id="ach-sub"></p>
+      <div id="ach-grid"></div>
+      <button class="ctl back" data-back>← Back</button>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <p class="subtitle">The plates wait, patiently.</p>
+      <div class="btn-col">
+        <button id="btn-resume" class="ctl primary">Resume</button>
+        <button id="btn-pause-restart" class="ctl">Restart plate</button>
+        <button id="btn-pause-menu" class="ctl">Back to atlas</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-win" class="screen" hidden>
+    <div class="card">
+      <h2 id="win-title">Plate complete!</h2>
+      <div id="win-stars" aria-label="stars earned"></div>
+      <div id="win-stats"></div>
+      <div id="win-ach" hidden></div>
+      <div class="btn-row">
+        <button id="btn-win-menu" class="ctl">Atlas</button>
+        <button id="btn-win-replay" class="ctl">Replay</button>
+        <button id="btn-win-next" class="ctl primary">Next plate →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-lose" class="screen" hidden>
+    <div class="card">
+      <h2>Out of time</h2>
+      <p class="subtitle" id="lose-sub"></p>
+      <div class="btn-row">
+        <button id="btn-lose-menu" class="ctl">Atlas</button>
+        <button id="btn-lose-retry" class="ctl primary">Try again</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
